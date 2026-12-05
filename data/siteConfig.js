@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Creative Developer",
+  name: "Saad Ahmed",
   role: "Full-Stack Web Developer & Shopify Specialist",
   location: "Worldwide / Remote",
   status: "Available for Q2/Q3 Projects",

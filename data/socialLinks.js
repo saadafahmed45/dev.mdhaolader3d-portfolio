@@ -1,13 +1,13 @@
 export const socialLinks = [
   {
     name: "GitHub",
-    url: "https://github.com", // Set your GitHub profile URL
-    label: "github.com/developer",
+    url: "https://github.com/saadafahmed45",
+    label: "github.com/saadafahmed45",
   },
   {
     name: "LinkedIn",
-    url: "https://linkedin.com", // Set your LinkedIn profile URL
-    label: "linkedin.com/in/developer",
+    url: null,
+    label: "LinkedIn profile",
   },
   {
     name: "Email",

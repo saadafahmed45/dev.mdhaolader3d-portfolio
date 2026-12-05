@@ -118,7 +118,7 @@ export default function Projects() {
                 >
                   <Image
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} — ${project.subtitle} by Saad Ahmed`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 60vw"
                     className="project-image object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
