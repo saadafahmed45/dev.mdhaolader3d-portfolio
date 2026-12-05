@@ -113,3 +113,66 @@ body {
 .canvas-container canvas {
   pointer-events: auto;
 }
+
+.skills-marquee-left,
+.skills-marquee-right {
+  will-change: transform;
+}
+
+.skills-marquee-left {
+  animation: skills-marquee-left 38s linear infinite;
+}
+
+.skills-marquee-right {
+  animation: skills-marquee-right 42s linear infinite;
+}
+
+.skill-group-container:hover .skills-marquee-left,
+.skill-group-container:hover .skills-marquee-right {
+  animation-play-state: paused;
+}
+
+.skills-fade-left,
+.skills-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 10;
+  width: 5rem;
+  pointer-events: none;
+}
+
+.skills-fade-left {
+  left: 0;
+  background: linear-gradient(to right, #0A0A0A, transparent);
+}
+
+.skills-fade-right {
+  right: 0;
+  background: linear-gradient(to left, #0A0A0A, transparent);
+}
+
+@keyframes skills-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes skills-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee-left,
+  .skills-marquee-right {
+    animation: none;
+  }
+}

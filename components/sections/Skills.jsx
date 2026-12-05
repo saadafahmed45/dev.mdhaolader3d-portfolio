@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -13,7 +13,11 @@ if (typeof window !== "undefined") {
 
 export default function Skills() {
   const containerRef = useRef(null);
-  const [activeGroupIndex, setActiveGroupIndex] = useState(0);
+  const skills = skillGroups.flatMap((group) =>
+    group.skills.map((skill) => ({ name: skill, group: group.name }))
+  );
+  const firstRow = [...skills, ...skills];
+  const secondRow = [...skills.slice().reverse(), ...skills.slice().reverse()];
 
   useGSAP(
     () => {
@@ -45,67 +49,46 @@ export default function Skills() {
         description="A deliberate stack of battle-tested technologies for high-performance frontend interfaces, robust backend services, and immersive 3D digital experiences."
       />
 
-      {/* Grid of All Skill Groups */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {skillGroups.map((group, idx) => (
-          <div
-            key={group.name}
-            className="skill-group-container p-6 sm:p-8 rounded-2xl bg-surface border border-border hover:border-accent/50 transition-all duration-300 flex flex-col justify-between group"
-          >
-            <div>
-              {/* Group Header */}
-              <div className="flex items-center justify-between mb-4 pb-4 border-b border-border/80">
-                <span className="font-mono text-xs text-accent font-semibold tracking-widest uppercase">
-                  0{idx + 1} //
-                </span>
-                <span className="font-mono text-[10px] text-muted uppercase tracking-wider">
-                  {group.skills.length} Capabilities
-                </span>
+      <div className="skill-group-container space-y-6">
+        <div className="relative overflow-hidden py-2">
+          <div className="skills-fade-left" />
+          <div className="skills-fade-right" />
+          <div className="flex w-max gap-4 skills-marquee-left">
+            {firstRow.map((skill, index) => (
+              <div
+                key={`${skill.name}-${index}`}
+                className="min-w-[150px] rounded-2xl border border-border bg-surface px-5 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+              >
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 font-display text-lg font-bold text-accent">
+                  {skill.name.slice(0, 2).toUpperCase()}
+                </div>
+                <p className="text-sm font-semibold text-primary">{skill.name}</p>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted">
+                  {skill.group}
+                </p>
               </div>
-
-              <h3 className="font-display text-2xl font-bold uppercase text-primary tracking-tight mb-2 group-hover:text-accent transition-colors">
-                {group.name}
-              </h3>
-
-              <p className="text-secondary text-xs sm:text-sm leading-relaxed mb-6">
-                {group.tagline}
-              </p>
-            </div>
-
-            {/* Individual Skills Pills */}
-            <div className="flex flex-wrap gap-2 pt-2">
-              {group.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="font-mono text-xs px-3 py-1.5 rounded-full bg-surface-elevated border border-border text-primary group-hover:border-border-light transition-all duration-200 hover:!border-accent hover:!text-accent hover:scale-105 cursor-default"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
+            ))}
           </div>
-        ))}
+        </div>
 
-        {/* Highlight Card: Performance Standard */}
-        <div className="skill-group-container p-6 sm:p-8 rounded-2xl bg-surface-elevated border border-accent/30 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center gap-2 mb-4 pb-4 border-b border-border/80">
-              <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
-              <span className="font-mono text-xs text-accent uppercase tracking-wider">
-                Engineering Standard
-              </span>
-            </div>
-            <h3 className="font-display text-2xl font-bold uppercase text-primary mb-3">
-              ZERO BLOAT. 60 FPS.
-            </h3>
-            <p className="text-secondary text-xs sm:text-sm leading-relaxed">
-              Every codebase is audited against Google Lighthouse, Core Web Vitals,
-              semantic accessibility standards, and clean component architecture.
-            </p>
-          </div>
-
-          <div className="pt-6 font-mono text-[11px] text-accent/80 uppercase tracking-widest">
-            Awwwards-Inspired Craftsmanship
+        <div className="relative overflow-hidden py-2">
+          <div className="skills-fade-left" />
+          <div className="skills-fade-right" />
+          <div className="flex w-max gap-4 skills-marquee-right">
+            {secondRow.map((skill, index) => (
+              <div
+                key={`${skill.name}-${index}`}
+                className="min-w-[150px] rounded-2xl border border-border bg-surface px-5 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+              >
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 font-display text-lg font-bold text-accent">
+                  {skill.name.slice(0, 2).toUpperCase()}
+                </div>
+                <p className="text-sm font-semibold text-primary">{skill.name}</p>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted">
+                  {skill.group}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
